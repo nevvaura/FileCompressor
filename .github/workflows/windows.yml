@@ -1,0 +1,48 @@
+name: Windows build and tests
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows 11 ${{ matrix.arch }} build and tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: windows-2025 }
+          - { arch: arm64, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}\fc-dotnet
+        with:
+          dotnet-version: 10.0.302
+      - name: Verify dependency archives and install the pinned compiler on this runner
+        run: |
+          if ((dotnet --version) -ne '10.0.302') { throw 'Unexpected .NET SDK' }
+          ./scripts/prepare-tools.ps1 -Arch ${{ matrix.arch }} -Download
+          $folder = Join-Path $PWD 'tools/InnoSetup'
+          $arguments = '/VERYSILENT /SUPPRESSMSGBOXES /SP- /CURRENTUSER /NORESTART /DIR="' + $folder + '"'
+          $setup = Start-Process -FilePath "$PWD/tools/inno-6.7.3.exe" -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          if ($setup.ExitCode) { throw 'Inno Setup compiler installation failed' }
+      - name: Build the self-contained app, shell extension and unsigned installer
+        run: ./scripts/build.ps1 -Arch ${{ matrix.arch }}
+      - name: Check installer hash and payload, exercise native COM and run compression tests
+        run: ./scripts/verify.ps1 -Arch ${{ matrix.arch }}
+      - name: Install, upgrade and uninstall on a disposable Windows 11 ARM64 runner
+        if: matrix.runner == 'windows-11-arm' && runner.environment == 'github-hosted'
+        run: ./scripts/test-installer.ps1

@@ -1,0 +1,70 @@
+{
+  "ffmpeg-9.1-arm64.7z": {
+    "arch": "arm64",
+    "url": "https://github.com/tordona/ffmpeg-win-arm64/releases/download/9.1/ffmpeg-9.1-full-shared-win-arm64.7z",
+    "sha256": "5264a0207924b5dbbda85747229e9362ce1eefbef2ae42cbb7e344bc98411521"
+  },
+  "qpdf-12.4.4-msvc-arm64.zip": {
+    "arch": "arm64",
+    "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-msvc-arm64.zip",
+    "sha256": "8352ba7b6769ffdeadb8750b32d7e4a40003a92f4d88df995a4d8aaf92937ca0"
+  },
+  "ffmpeg-9.1-full-shared.7z": {
+    "arch": "x64",
+    "url": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-full_build-shared.7z",
+    "sha256": "6bc6f09cd4379ed914489728044c1e0115861a9d47f7a1c07d71b8bec02708d7"
+  },
+  "qpdf-12.4.4-mingw64.zip": {
+    "arch": "x64",
+    "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-mingw64.zip",
+    "sha256": "d169daa7986b9da34e336e6f8be10b873f65ae39cf280658f16e168230c00f7f"
+  },
+  "7zip-extra.7z": {
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z",
+    "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104"
+  },
+  "7zip-source.tar.xz": {
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz",
+    "sha256": "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4"
+  },
+  "inno-6.7.3.exe": {
+    "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe",
+    "sha256": "9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732"
+  },
+  "release-notices/qpdf-copyright.txt": {
+    "url": "https://raw.githubusercontent.com/qpdf/qpdf/v12.4.4/LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "release-notices/lgpl-2.1.txt": {
+    "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-16.2.0/COPYING.LIB",
+    "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+  },
+  "release-notices/libjpeg-turbo.txt": {
+    "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/3.2.1/LICENSE.md",
+    "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+  },
+  "release-notices/jpeg-readme.txt": {
+    "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/3.2.1/README.ijg",
+    "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+  },
+  "release-notices/zlib.txt": {
+    "url": "https://raw.githubusercontent.com/madler/zlib/v1.4/LICENSE",
+    "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+  },
+  "release-notices/openssl.txt": {
+    "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/LICENSE.txt",
+    "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+  },
+  "release-notices/winpthreads.txt": {
+    "url": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/v14.0.0/mingw-w64-libraries/winpthreads/COPYING",
+    "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+  },
+  "release-notices/WPF-ThirdPartyNotices.txt": {
+    "url": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/src/wpf/THIRD-PARTY-NOTICES.TXT",
+    "sha256": "d23dba2fee20c6b59d8f7088ee9ed372459c952a319b7ca90f3eec370cc76eb9"
+  },
+  "release-notices/GCC-Runtime-Exception.txt": {
+    "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-16.2.0/COPYING.RUNTIME",
+    "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+  }
+}

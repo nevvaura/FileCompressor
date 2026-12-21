@@ -1,0 +1,99 @@
+<Window x:Class="FileCompressor.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FileCompressor" Width="900" Height="592" MinWidth="800" MinHeight="476"
+        WindowStartupLocation="CenterScreen" AllowDrop="True" Drop="FilesDropped" PreviewKeyDown="Shortcut">
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12" x:Name="Toolbar">
+            <Button x:Name="SettingsButton" DockPanel.Dock="Right" Click="OpenSettings" MinHeight="32"/>
+            <Button x:Name="AddButton" Click="AddFiles" Margin="0,0,8,0" MinHeight="32"/>
+            <Button x:Name="FolderButton" Click="AddFolder" Margin="0,0,8,0" MinHeight="32"/>
+            <Button x:Name="RemoveButton" Click="RemoveSelected" Margin="0,0,16,0" MinHeight="32" IsEnabled="False"/>
+            <TextBlock x:Name="SourceLabel" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </DockPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <DataGrid x:Name="FileList" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                      CanUserReorderColumns="False" CanUserSortColumns="False" HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal" IsReadOnly="True" SelectionMode="Extended" SelectionChanged="SelectionChanged" MouseDoubleClick="OpenOutput"
+                      RowHeight="36" ColumnHeaderHeight="32" ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      HorizontalGridLinesBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                <DataGrid.Resources>
+                    <Style x:Key="FileCell" TargetType="TextBlock">
+                        <Setter Property="Margin" Value="8,0"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                    </Style>
+                    <Style x:Key="SizeCell" TargetType="TextBlock" BasedOn="{StaticResource FileCell}">
+                        <Setter Property="TextAlignment" Value="Right"/>
+                        <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn x:Name="NameColumn" Binding="{Binding Name}" ElementStyle="{StaticResource FileCell}" Width="2.2*" MinWidth="116"/>
+                    <DataGridTextColumn x:Name="OriginalColumn" Binding="{Binding Original}" ElementStyle="{StaticResource SizeCell}" Width="*" MinWidth="86"/>
+                    <DataGridTextColumn x:Name="TargetColumn" Binding="{Binding Target}" ElementStyle="{StaticResource SizeCell}" Width="*" MinWidth="86"/>
+                    <DataGridTextColumn x:Name="ActualColumn" Binding="{Binding Actual}" ElementStyle="{StaticResource SizeCell}" Width="*" MinWidth="86"/>
+                    <DataGridTextColumn x:Name="SavingsColumn" Binding="{Binding Savings}" ElementStyle="{StaticResource SizeCell}" Width="92"/>
+                    <DataGridTextColumn x:Name="StatusColumn" Binding="{Binding Status}" ElementStyle="{StaticResource FileCell}" Width="1.7*" MinWidth="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="EmptyMessage" Margin="0,28,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Grid>
+        <DockPanel Grid.Row="2" MinHeight="32" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" x:Name="ResultActions" Visibility="Collapsed">
+                <Button x:Name="ShowButton" Click="ShowFolder" Margin="8,0,0,0"/>
+                <Button x:Name="OpenButton" Click="OpenOutput" Margin="8,0,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="Details" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                   Text="{Binding SelectedItem.Detail, ElementName=FileList}" ToolTip="{Binding SelectedItem.Tooltip, ElementName=FileList}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </DockPanel>
+        <StackPanel Grid.Row="3" x:Name="Options">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Label x:Name="ModeLabel" Target="{Binding ElementName=Mode}" Padding="0,0,0,4"/>
+                <Label x:Name="FormatLabel" Target="{Binding ElementName=FormatChoice}" Grid.Column="1" Padding="0,0,0,4"/>
+                <Label x:Name="ProfileLabel" Target="{Binding ElementName=Profile}" Grid.Column="2" Padding="0,0,0,4"/>
+                <ComboBox x:Name="Mode" Grid.Row="1" Margin="0,0,12,0" SelectionChanged="ModeChanged" AutomationProperties.LabeledBy="{Binding ElementName=ModeLabel}"/>
+                <ComboBox x:Name="FormatChoice" Grid.Row="1" Grid.Column="1" Margin="0,0,12,0" SelectionChanged="FormatChanged" AutomationProperties.LabeledBy="{Binding ElementName=FormatLabel}"/>
+                <ComboBox x:Name="Profile" Grid.Row="1" Grid.Column="2" Margin="0,0,12,0" SelectionChanged="ProfileChanged" AutomationProperties.LabeledBy="{Binding ElementName=ProfileLabel}"/>
+                <Button x:Name="AdvancedButton" Grid.Row="1" Grid.Column="3" MinHeight="32" Click="Advanced"/>
+            </Grid>
+            <Grid Margin="0,12,0,0" MinHeight="32">
+                <StackPanel x:Name="PresetButtons" Orientation="Horizontal" HorizontalAlignment="Right"/>
+                <Grid x:Name="PercentControls" Margin="0,0,332,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="84"/><ColumnDefinition Width="24"/></Grid.ColumnDefinitions>
+                    <Slider x:Name="ReductionSlider" Minimum="0.01" Maximum="99.99" Value="25" SmallChange="1" LargeChange="5"
+                            VerticalAlignment="Center" Margin="0,0,12,0" ValueChanged="SliderChanged"/>
+                    <TextBox x:Name="PercentInput" Grid.Column="1" VerticalContentAlignment="Center" TextAlignment="Right" Text="25" TextChanged="PercentChanged"/>
+                    <TextBlock x:Name="PercentSign" Grid.Column="2" VerticalAlignment="Center" Margin="6,0,0,0" Text="%"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" x:Name="SizeControls" Visibility="Collapsed" HorizontalAlignment="Left">
+                    <TextBox x:Name="TargetInput" Width="132" VerticalContentAlignment="Center" TextAlignment="Right" Text="5" TextChanged="TargetChanged"/>
+                    <ComboBox x:Name="Units" Width="84" Margin="8,0,12,0" SelectionChanged="UnitsChanged"/>
+                    <ComboBox x:Name="Scope" Width="192" SelectionChanged="TargetChanged"/>
+                </StackPanel>
+                <TextBlock x:Name="ModeNote" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+            <TextBlock x:Name="Warning" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </StackPanel>
+        <Grid Grid.Row="4" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock x:Name="Stage" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+                <ProgressBar x:Name="Progress" Height="4" Margin="0,4,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+            <Button x:Name="RetryButton" Grid.Column="1" Click="RetryClicked" MinHeight="36" Margin="0,0,8,0" Visibility="Collapsed"/>
+            <Button x:Name="CancelButton" Grid.Column="1" Click="CancelClicked" MinWidth="100" MinHeight="36" Margin="0,0,8,0" Visibility="Collapsed"/>
+            <Button x:Name="StartButton" Grid.Column="2" Click="StartClicked" MinWidth="124" MinHeight="36" Style="{StaticResource AccentButtonStyle}"/>
+        </Grid>
+    </Grid>
+</Window>

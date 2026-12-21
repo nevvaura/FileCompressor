@@ -1,0 +1,4 @@
+LIBRARY "FileCompressor.Shell.dll"
+EXPORTS
+ DllGetClassObject PRIVATE
+ DllCanUnloadNow PRIVATE

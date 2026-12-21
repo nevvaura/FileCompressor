@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+artifacts/
+research/
+tools/
+.vs/
+*.lib
+*.exp
+*.user
+__pycache__/
+*.pyc
+*.pfx
+*.p12
+*.key
+.env
