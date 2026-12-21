@@ -20,6 +20,7 @@ LanguageDetectionMethod=uilanguage
 ShowLanguageDialog=yes
 UsePreviousLanguage=no
 DefaultDirName={code:InstallationDirectory}
+ExtraDiskSpaceRequired={#ExternalBytes}
 DisableDirPage=auto
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
@@ -133,6 +134,7 @@ Type: dirifempty; Name: "{app}"
 
 [Code]
 const
+  PolicyKey = 'Software\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell';
   UninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
   CurrentKey = 'nevvaura.FileCompressor_is1';
   AppSuffix = '.FileCompressor_is1';
@@ -167,7 +169,6 @@ procedure InitializeWizard;
 begin
   WizardForm.FilenameLabel.Visible := False;
   ToolsPage := CreateOutputMarqueeProgressPage(SetupMessage(msgWizardPreparing), '');
-
 end;
 
 procedure ToolLog(const S: String; const Error, FirstLine: Boolean);
@@ -177,6 +178,20 @@ begin
     ToolsPage.SetText(FmtMessage(CustomMessage('Fetching'), ['FFmpeg']), '')
   else if S = 'FETCH_QPDF' then
     ToolsPage.SetText(FmtMessage(CustomMessage('Fetching'), ['qpdf']), '');
+end;
+
+function PowerShellOptions: String;
+var
+  Policy: String;
+begin
+  Result := '-NoLogo -NoProfile -NonInteractive ';
+  { Respect explicit policies. For an unconfigured Windows PowerShell host,
+    scope RemoteSigned to the setup child process. Group Policy takes priority. }
+  if (GetEnv('PSExecutionPolicyPreference') = '') and
+     not RegQueryStringValue(HKCU64, PolicyKey, 'ExecutionPolicy', Policy) and
+     not RegQueryStringValue(HKLM64, PolicyKey, 'ExecutionPolicy', Policy) then
+    Result := Result + '-ExecutionPolicy RemoteSigned ';
+  Result := Result + '-File ';
 end;
 
 function PrepareTools: Boolean;
@@ -193,7 +208,7 @@ begin
     ExtractTemporaryFile('payload.sha256.json');
     ExtractTemporaryFile('7z.exe');
     Shell := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
-    Args := '-NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File ' +
+    Args := PowerShellOptions +
       AddQuotes(ExpandConstant('{tmp}\InstallTools.ps1')) +
       ' -InstallPath ' + AddQuotes(ExpandConstant('{app}')) +
       ' -SourceDir ' + AddQuotes(ExpandConstant('{src}\.')) + ' -Arch {#TargetArch}';
@@ -220,7 +235,7 @@ var
   Args, Shell: String;
 begin
   Shell := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
-  Args := '-NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File ' +
+  Args := PowerShellOptions +
     AddQuotes(ScriptFile) + ' -InstallPath ' + AddQuotes(ExpandConstant('{app}')) + Extra;
   Result := ExecAndLogOutput(Shell, Args, ExpandConstant('{app}'), SW_HIDE,
     ewWaitUntilTerminated, Status, nil) and (Status = 0);

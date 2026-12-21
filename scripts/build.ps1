@@ -80,7 +80,13 @@ ConvertTo-Json -InputObject @($inventory) | Set-Content "$stage/licenses/payload
 
 if (!$SkipInstaller) {
     $buildOutput = "$stage-setup"
-    $options = @("/DPayloadDir=$stage", "/DProductVersion=$version", "/DTargetArch=$Arch", "/O$buildOutput")
+    # The compiler cannot measure external entries prepared at install time.
+    $externalBytes = 0L
+    foreach ($item in $inventory) {
+        if ($item.Path -match '^tools/(ffmpeg|qpdf)/') { $externalBytes += $item.Bytes }
+    }
+    if (!$externalBytes) { throw 'Missing external tool sizes' }
+    $options = @("/DPayloadDir=$stage", "/DExternalBytes=$externalBytes", "/DProductVersion=$version", "/DTargetArch=$Arch", "/O$buildOutput")
     & $InnoCompiler @options 'packaging/FileCompressor.iss'
     if ($LASTEXITCODE) { throw 'Inno Setup build failed' }
     $filename = "FileCompressor-$version-win-$Arch-setup.exe"
