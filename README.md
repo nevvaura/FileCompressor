@@ -2,7 +2,7 @@
 
 FileCompressor by **nevvaura** compresses images, video, audio and documents on Windows 11. Choose a target size, reduce a batch by a percentage or run a preset from File Explorer. Files stay on your PC.
 
-**Download for Windows 11** &nbsp; [x64 installer](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.0/FileCompressor-1.0.0-win-x64-setup.exe) &nbsp; [ARM64 installer](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.0/FileCompressor-1.0.0-win-arm64-setup.exe) &nbsp; [Release notes and checksums](https://github.com/nevvaura/FileCompressor/releases/tag/v1.0.0)
+**Download for Windows 11** &nbsp; [x64 installer](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.1/FileCompressor-1.0.1-win-x64-setup.exe) &nbsp; [ARM64 installer](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.1/FileCompressor-1.0.1-win-arm64-setup.exe) &nbsp; [Release notes and checksums](https://github.com/nevvaura/FileCompressor/releases/tag/v1.0.1)
 
 ![FileCompressor in dark mode showing the original, target and actual sizes of six compressed files](docs/images/results-dark.jpeg)
 
@@ -10,9 +10,11 @@ FileCompressor by **nevvaura** compresses images, video, audio and documents on 
 
 Choose **x64** for Intel or AMD PCs and **ARM64** for Windows on Arm. Check **Settings > System > About > System type** if you're unsure.
 
-Run the installer, choose English or Russian and select a folder. Setup includes .NET and automatically downloads and verifies FFmpeg and qpdf. FileCompressor works offline after installation. For PCs without internet access, see [offline setup](docs/REDISTRIBUTION.md).
+Run the installer and select a folder. Setup and FileCompressor follow the Windows display language and theme by default. Russian and English are supported, with English used for other languages. You can change the app language and appearance in **Settings**.
 
-The installers are unsigned. Windows may show a SmartScreen warning. Compare the SHA-256 hash of your installer with [SHA256SUMS.txt](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.0/SHA256SUMS.txt). The classic Explorer menu works without Developer Mode.
+Setup includes .NET and automatically downloads and verifies FFmpeg and qpdf. FileCompressor works offline after installation. For PCs without internet access, see [offline setup](docs/REDISTRIBUTION.md).
+
+The installers are unsigned. Windows may show a SmartScreen warning. Compare the SHA-256 hash of your installer with [SHA256SUMS.txt](https://github.com/nevvaura/FileCompressor/releases/download/v1.0.1/SHA256SUMS.txt). The classic Explorer menu works without Developer Mode.
 
 ## Compress files
 
@@ -20,7 +22,7 @@ The installers are unsigned. Windows may show a SmartScreen warning. Compare the
 2. Select **Compress**. Compare the original, target and actual sizes. A file can end up smaller and still miss the target.
 3. Select a result and choose **Show in folder**. By default, a file named `clip.mp4` becomes `clip.compressed.mp4` alongside the original. FileCompressor adds a number if that name is taken. It saves a result only when the file gets smaller.
 
-In File Explorer, right-click one or more files and choose **Show more options > FileCompressor**. Presets start immediately. Choose **Custom size** to review the settings first. You can edit the presets and change the language in **Settings**.
+In File Explorer, right-click one or more files and choose **Show more options > FileCompressor**. If the classic menu opens directly, choose **FileCompressor**. Presets start immediately. Choose **Custom size** to review the settings first. You can edit the presets in **Settings**.
 
 <p>
   <a href="docs/images/target-light.jpeg"><img src="docs/images/target-light.jpeg" width="61%" alt="Five files sharing a combined 5 MB budget in light mode"></a>

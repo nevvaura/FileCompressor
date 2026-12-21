@@ -1,4 +1,4 @@
-# FileCompressor 1.0.0 third-party notices
+# FileCompressor 1.0.1 third-party notices
 
 Copyright © 2026 nevvaura. The MIT license in `FileCompressor-LICENSE.txt` covers the original application code, documentation, `App.svg` and generated icons. Each third-party component retains its own license.
 

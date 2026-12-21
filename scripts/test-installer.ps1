@@ -50,12 +50,34 @@ function Invoke-SetupStep([string]$File, [string]$Step, [string]$Options = '') {
 
 $inventory = 'licenses/payload.sha256.json'
 $files = Get-Content -LiteralPath "$stage/$inventory" -Raw | ConvertFrom-Json
-foreach ($step in 'install', 'upgrade') {
-    $options = if ($step -eq 'install') { '/LANG=russian /DIR="' + $app + '"' } else { '/LANG=english' }
+foreach ($step in 'install', 'migrate', 'upgrade') {
+    $options = '/LANG=english'
+    $expectedLanguage = 'system'
+    switch ($step) {
+        install { $options = '/DIR="' + $app + '"' }
+        migrate {
+            # Simulate the exact settings file seeded by 1.0.0 Setup.
+            [void][IO.Directory]::CreateDirectory($data)
+            [IO.File]::WriteAllText($settings, '{"Language":"en"}')
+            $options = '/LANG=russian'
+        }
+        upgrade {
+            [IO.File]::WriteAllText($settings, '{"Language":"ru","Theme":"dark"}')
+            $preferencesHash = (Get-FileHash -LiteralPath $settings).Hash
+            $expectedLanguage = 'ru'
+        }
+    }
     Invoke-SetupStep $setup $step $options
     $registered = Get-ItemProperty -LiteralPath $state
-    if ($registered.InstallPath -ne $app -or $registered.Language -cne 'ru' -or
-        (Get-Content -LiteralPath $settings -Raw | ConvertFrom-Json).Language -cne 'ru' -or
+    if ($step -eq 'install' -and (Test-Path -LiteralPath $settings)) { throw 'Setup pinned new profile preferences.' }
+    if ($step -eq 'migrate') {
+        $defaults = Get-Content -LiteralPath $settings -Raw | ConvertFrom-Json
+        if ($defaults.Language -cne 'system' -or $defaults.Theme -cne 'system') { throw 'Setup defaults did not migrate.' }
+    }
+    if ($step -eq 'upgrade' -and (Get-FileHash -LiteralPath $settings).Hash -ne $preferencesHash) {
+        throw 'Setup changed explicit user preferences.'
+    }
+    if ($registered.InstallPath -ne $app -or $registered.Language -cne $expectedLanguage -or
         (Get-Item -LiteralPath "$com\InprocServer32").GetValue('') -ne "$app\FileCompressor.Shell.dll" -or
         (Get-ItemProperty -LiteralPath $verb).ExplorerCommandHandler -ne $clsid -or
         !(Test-Path -LiteralPath $entry) -or !(Test-Path -LiteralPath $shortcut)) {
@@ -73,14 +95,14 @@ foreach ($step in 'install', 'upgrade') {
             throw "Installed hash mismatch for $($file.Path)"
         }
     }
-    Write-Host "PASS $step, $($files.Count) installed files, HKCU registration and Russian preferences"
+    Write-Host "PASS $step, $($files.Count) installed files, HKCU registration and $expectedLanguage language"
 }
 Invoke-SetupStep "$app\unins000.exe" 'uninstall'
 foreach ($path in $app, $com, $verb, $entry, $shortcut) {
     if (Test-Path -LiteralPath $path) { throw "Uninstall left $path" }
 }
 if ((Get-ItemProperty -LiteralPath $state).InstallPath -or
-    (Get-Content -LiteralPath $settings -Raw | ConvertFrom-Json).Language -cne 'ru') {
-    throw 'Uninstall left the installation path or lost the user language.'
+    (Get-FileHash -LiteralPath $settings).Hash -ne $preferencesHash) {
+    throw 'Uninstall left the installation path or changed user preferences.'
 }
 Write-Host 'PASS uninstall and preference retention'

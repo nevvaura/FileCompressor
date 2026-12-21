@@ -5,13 +5,25 @@ internal static class LocalizationTests
 {
     public static void Run(Action<bool, string> check)
     {
+        var defaults = new Settings();
+        check(defaults.Language == "system" && defaults.Theme == "system"
+            && defaults.UsesRussian(true) && !defaults.UsesRussian(false), "New profiles follow Windows language and theme");
+
         foreach (string choice in new[] { "system", "en", "ru" })
         {
             var saved = JsonSerializer.Deserialize<Settings>($"{{\"Language\":\"{choice}\"}}")!;
             saved.Validate();
             var reopened = JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(saved))!;
-            check(reopened.Language == choice && reopened.UsesRussian(true) == (choice != "en")
+            check(reopened.Theme == "system" && reopened.Language == choice && reopened.UsesRussian(true) == (choice != "en")
                 && reopened.UsesRussian(false) == (choice == "ru"), $"Language {choice} persists and respects Windows fallback");
+        }
+
+        foreach (string theme in new[] { "system", "light", "dark" })
+        {
+            var saved = JsonSerializer.Deserialize<Settings>($"{{\"Theme\":\"{theme}\"}}")!;
+            saved.Validate();
+            var reopened = JsonSerializer.Deserialize<Settings>(JsonSerializer.Serialize(saved))!;
+            check(reopened.Theme == theme && reopened.Language == "system", $"Theme {theme} persists without pinning language");
         }
 
         static bool Cyrillic(string s) => s.Any(c => c is >= '\u0400' and <= '\u04ff');

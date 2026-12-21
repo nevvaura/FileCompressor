@@ -1,7 +1,4 @@
-param(
-    [Parameter(Mandatory)][string]$InstallPath,
-    [ValidateSet('en','ru')][string]$InitialLanguage
-)
+param([Parameter(Mandatory)][string]$InstallPath)
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = Join-Path $PSHOME 'Modules'
 
@@ -64,18 +61,6 @@ if ($state.InstallPath -eq $root -and ($state.PackageFamilyName -or $state.Ident
 }
 
 $settingsPath = Join-Path $userData 'settings.json'
-if ($InitialLanguage -and !$state.InstallPath -and !(Test-Path -LiteralPath $settingsPath)) {
-    [void][IO.Directory]::CreateDirectory($userData)
-    $json = @{ Language = $InitialLanguage.ToLowerInvariant() } | ConvertTo-Json -Compress
-    $data = [Text.Encoding]::UTF8.GetBytes($json)
-    try {
-        $stream = [IO.File]::Open($settingsPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
-        try { $stream.Write($data, 0, $data.Length) } finally { $stream.Dispose() }
-    } catch [IO.IOException] {
-        # Another process may have saved preferences (ERROR_FILE_EXISTS or ERROR_ALREADY_EXISTS).
-        if (($_.Exception.HResult -band 0xffff) -notin 80, 183) { throw }
-    }
-}
 
 $com = $hkcu.CreateSubKey($comKey)
 try {
@@ -85,12 +70,24 @@ try {
 if (!(Test-Path -LiteralPath $stateKey)) { New-Item $stateKey | Out-Null }
 Set-ItemProperty $stateKey InstallPath $root
 
-# Restore the user's menu language and targets on upgrades and reinstalls.
+# A missing preferences file makes both the app and Explorer follow Windows.
+$language = 'system'
 if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
     try {
-        $settings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $json = [IO.File]::ReadAllText($settingsPath)
+        # Only 1.0.0 Setup wrote this exact single-field default. Preferences
+        # saved in the app include the theme, presets and other user choices.
+        if ($json -cin '{"Language":"ru"}', '{"Language":"en"}') {
+            $temp = $settingsPath + '.' + [guid]::NewGuid().ToString('N')
+            try {
+                $json = '{"Language":"system","Theme":"system"}'
+                [IO.File]::WriteAllText($temp, $json)
+                [IO.File]::Replace($temp, $settingsPath, [NullString]::Value)
+            } finally { [IO.File]::Delete($temp) }
+        }
+        $settings = $json | ConvertFrom-Json
         if ($settings.Language -cin 'ru', 'en', 'system') {
-            Set-ItemProperty $stateKey Language $settings.Language
+            $language = $settings.Language
         }
         if ($settings.Presets.Count -eq 5 -and !($settings.Presets | Where-Object { ($_ -isnot [int] -and $_ -isnot [long]) -or $_ -lt 1 -or $_ -gt 99 })) {
             Set-ItemProperty $stateKey Presets ($settings.Presets -join ',')
@@ -100,6 +97,7 @@ if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
         }
     } catch { Write-Warning 'Could not read menu preferences from the previous settings file.' }
 }
+Set-ItemProperty $stateKey Language $language
 
 # Literal * is the file class. Do not let PowerShell expand it as a wildcard.
 $verb = $hkcu.CreateSubKey($verbPath)

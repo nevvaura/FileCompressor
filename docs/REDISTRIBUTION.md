@@ -1,4 +1,4 @@
-# Redistribution and dependency sources for FileCompressor 1.0.0
+# Redistribution and dependency sources for FileCompressor 1.0.1
 
 Copyright © 2026 nevvaura. The [MIT license](../LICENSE) covers the original FileCompressor code, documentation, [App.svg](../packaging/Assets/App.svg) and generated application icons. Upstream terms apply separately to all third-party components. FileCompressor invokes external tools as independent local programs through command-line and file interfaces.
 

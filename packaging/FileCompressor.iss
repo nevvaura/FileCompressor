@@ -1,4 +1,4 @@
-#ifndef PayloadDir
+﻿#ifndef PayloadDir
   #error PayloadDir must point to a staged build.
 #endif
 #ifndef ProductVersion
@@ -17,13 +17,13 @@ VersionInfoVersion={#ProductVersion}.0
 AppPublisher=nevvaura
 AppPublisherURL=https://github.com/nevvaura/FileCompressor
 LanguageDetectionMethod=uilanguage
-ShowLanguageDialog=yes
+ShowLanguageDialog=no
 UsePreviousLanguage=no
 DefaultDirName={code:InstallationDirectory}
 ExtraDiskSpaceRequired={#ExternalBytes}
 DisableDirPage=auto
 DisableProgramGroupPage=yes
-DisableReadyPage=yes
+DisableReadyPage=no
 DisableWelcomePage=yes
 UsePreviousAppDir=yes
 PrivilegesRequired=lowest
@@ -57,41 +57,41 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Messages]
 english.SetupWindowTitle=FileCompressor Setup
-russian.SetupWindowTitle=РЈСЃС‚Р°РЅРѕРІРєР° FileCompressor
+russian.SetupWindowTitle=Установка FileCompressor
 english.FinishedHeadingLabel=Installation complete
-russian.FinishedHeadingLabel=РЈСЃС‚Р°РЅРѕРІРєР° Р·Р°РІРµСЂС€РµРЅР°
+russian.FinishedHeadingLabel=Установка завершена
 english.FinishedLabelNoIcons=FileCompressor is available in the Start menu.
-russian.FinishedLabelNoIcons=FileCompressor РґРѕСЃС‚СѓРїРµРЅ РІ РјРµРЅСЋ В«РџСѓСЃРєВ».
+russian.FinishedLabelNoIcons=FileCompressor доступен в меню «Пуск».
 english.SelectDirDesc=Choose where to install the application.
-russian.SelectDirDesc=Р’С‹Р±РµСЂРёС‚Рµ РїР°РїРєСѓ РґР»СЏ СѓСЃС‚Р°РЅРѕРІРєРё.
+russian.SelectDirDesc=Выберите папку для установки.
 english.SelectDirLabel3=Setup downloads FFmpeg and qpdf unless their archives are next to Setup.%n%nInstallation folder:
-russian.SelectDirLabel3=РЈСЃС‚Р°РЅРѕРІС‰РёРє СЃРєР°С‡Р°РµС‚ FFmpeg Рё qpdf, РµСЃР»Рё РёС… Р°СЂС…РёРІРѕРІ РЅРµС‚ СЂСЏРґРѕРј СЃ РЅРёРј.%n%nРџР°РїРєР° СѓСЃС‚Р°РЅРѕРІРєРё:
+russian.SelectDirLabel3=Установщик скачает FFmpeg и qpdf, если их архивов нет рядом с ним.%n%nПапка установки:
 english.SelectDirBrowseLabel=
 russian.SelectDirBrowseLabel=
 english.InstallingLabel=
 russian.InstallingLabel=
 english.ExitSetupMessage=Exit Setup?
-russian.ExitSetupMessage=РџСЂРµСЂРІР°С‚СЊ СѓСЃС‚Р°РЅРѕРІРєСѓ?
+russian.ExitSetupMessage=Прервать установку?
 
 [CustomMessages]
 english.WindowsRequired=FileCompressor requires Windows 11.
-russian.WindowsRequired=Р”Р»СЏ FileCompressor С‚СЂРµР±СѓРµС‚СЃСЏ Windows 11.
-english.Registering=Registering Explorer commandsвЂ¦
-russian.Registering=Р РµРіРёСЃС‚СЂР°С†РёСЏ РєРѕРјР°РЅРґ РџСЂРѕРІРѕРґРЅРёРєР°вЂ¦
+russian.WindowsRequired=Для FileCompressor требуется Windows 11.
+english.Registering=Registering Explorer commands…
+russian.Registering=Регистрация команд Проводника…
 english.RegistrationFailed=Windows could not register the FileCompressor commands. See the Setup log for details.
-russian.RegistrationFailed=Windows РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊ РєРѕРјР°РЅРґС‹ FileCompressor. РџРѕРґСЂРѕР±РЅРѕСЃС‚Рё РµСЃС‚СЊ РІ Р¶СѓСЂРЅР°Р»Рµ СѓСЃС‚Р°РЅРѕРІРєРё.
+russian.RegistrationFailed=Windows не удалось зарегистрировать команды FileCompressor. Подробности есть в журнале установки.
 english.Incomplete=Installation incomplete
-russian.Incomplete=РЈСЃС‚Р°РЅРѕРІРєР° РЅРµ Р·Р°РІРµСЂС€РµРЅР°
+russian.Incomplete=Установка не завершена
 english.UnregistrationFailed=Windows could not remove the FileCompressor commands. Close Explorer windows and try again.
-russian.UnregistrationFailed=Windows РЅРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ РєРѕРјР°РЅРґС‹ FileCompressor. Р—Р°РєСЂРѕР№С‚Рµ РѕРєРЅР° РџСЂРѕРІРѕРґРЅРёРєР° Рё РїРѕРІС‚РѕСЂРёС‚Рµ РїРѕРїС‹С‚РєСѓ.
+russian.UnregistrationFailed=Windows не удалось удалить команды FileCompressor. Закройте окна Проводника и повторите попытку.
 english.KeepLocation=An existing installation was found. Use its folder to update FileCompressor:%n%n%1
-russian.KeepLocation=Р”Р»СЏ РѕР±РЅРѕРІР»РµРЅРёСЏ FileCompressor РёСЃРїРѕР»СЊР·СѓР№С‚Рµ РїР°РїРєСѓ С‚РµРєСѓС‰РµР№ СѓСЃС‚Р°РЅРѕРІРєРё:%n%n%1
-english.PreparingTools=Checking FFmpeg and qpdfвЂ¦
-russian.PreparingTools=РџСЂРѕРІРµСЂРєР° FFmpeg Рё qpdfвЂ¦
-english.Fetching=Downloading and verifying %1вЂ¦
-russian.Fetching=Р—Р°РіСЂСѓР·РєР° Рё РїСЂРѕРІРµСЂРєР° %1вЂ¦
+russian.KeepLocation=Для обновления FileCompressor используйте папку текущей установки:%n%n%1
+english.PreparingTools=Checking FFmpeg and qpdf…
+russian.PreparingTools=Проверка FFmpeg и qpdf…
+english.Fetching=Downloading and verifying %1…
+russian.Fetching=Загрузка и проверка %1…
 english.ToolsFailed=Could not prepare FFmpeg or qpdf. Check your connection or place the correct archives next to Setup. See the Setup log for details.
-russian.ToolsFailed=РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕРґРіРѕС‚РѕРІРёС‚СЊ FFmpeg РёР»Рё qpdf. РџСЂРѕРІРµСЂСЊС‚Рµ РїРѕРґРєР»СЋС‡РµРЅРёРµ Рє СЃРµС‚Рё РёР»Рё РїРѕРјРµСЃС‚РёС‚Рµ РїРѕРґС…РѕРґСЏС‰РёРµ Р°СЂС…РёРІС‹ СЂСЏРґРѕРј СЃ СѓСЃС‚Р°РЅРѕРІС‰РёРєРѕРј. РџРѕРґСЂРѕР±РЅРѕСЃС‚Рё РµСЃС‚СЊ РІ Р¶СѓСЂРЅР°Р»Рµ СѓСЃС‚Р°РЅРѕРІРєРё.
+russian.ToolsFailed=Не удалось подготовить FFmpeg или qpdf. Проверьте подключение к сети или поместите подходящие архивы рядом с установщиком. Подробности есть в журнале установки.
 
 [Files]
 Source: "InstallTools.ps1"; DestDir: "{tmp}"; Flags: dontcopy
@@ -171,6 +171,13 @@ begin
   ToolsPage := CreateOutputMarqueeProgressPage(SetupMessage(msgWizardPreparing), '');
 end;
 
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  { A fresh install has an Install button on the folder page. On update
+    that page is hidden, so keep the confirmation before changing files. }
+  Result := (PageID = wpReady) and (ExistingPath = '');
+end;
+
 procedure ToolLog(const S: String; const Error, FirstLine: Boolean);
 begin
   Log(S);
@@ -229,25 +236,22 @@ begin
     if not PrepareTools then Result := CustomMessage('ToolsFailed');
 end;
 
-function RunIntegration(const ScriptFile, Extra: String): Boolean;
+function RunIntegration(const ScriptFile: String): Boolean;
 var
   Status: Integer;
   Args, Shell: String;
 begin
   Shell := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
   Args := PowerShellOptions +
-    AddQuotes(ScriptFile) + ' -InstallPath ' + AddQuotes(ExpandConstant('{app}')) + Extra;
+    AddQuotes(ScriptFile) + ' -InstallPath ' + AddQuotes(ExpandConstant('{app}'));
   Result := ExecAndLogOutput(Shell, Args, ExpandConstant('{app}'), SW_HIDE,
     ewWaitUntilTerminated, Status, nil) and (Status = 0);
 end;
 
 procedure RegisterCommands;
-var
-  Lang: String;
 begin
-  if ActiveLanguage = 'russian' then Lang := 'ru' else Lang := 'en';
   WizardForm.StatusLabel.Caption := CustomMessage('Registering');
-  RegistrationFailed := not RunIntegration(ExpandConstant('{app}\integration\Register.ps1'), ' -InitialLanguage ' + Lang);
+  RegistrationFailed := not RunIntegration(ExpandConstant('{app}\integration\Register.ps1'));
   if RegistrationFailed then Log(CustomMessage('RegistrationFailed'));
 end;
 
@@ -314,7 +318,7 @@ begin
     ExtractTemporaryFile('LegacyWorker.ps1');
     ExtractTemporaryFile('LegacyPayload.sha256.json');
     CleanupScript := ExpandConstant('{tmp}\LegacyWorker.ps1');
-    if RunIntegration(CleanupScript, '') then
+    if RunIntegration(CleanupScript) then
       RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\FileCompressor');
   end;
 end;
@@ -322,6 +326,6 @@ end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep <> usUninstall then Exit;
-  if not RunIntegration(ExpandConstant('{app}\integration\Unregister.ps1'), '') then
+  if not RunIntegration(ExpandConstant('{app}\integration\Unregister.ps1')) then
     RaiseException(CustomMessage('UnregistrationFailed'));
 end;

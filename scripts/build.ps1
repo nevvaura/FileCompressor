@@ -12,6 +12,17 @@ $Arch = $Arch.ToLowerInvariant()
 $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid application version' }
 
+if (!$SkipInstaller) {
+    # Keep the encoding unambiguous for both Inno and Windows editors.
+    $source = [Text.UTF8Encoding]::new($false, $true).GetString([IO.File]::ReadAllBytes("$PWD/packaging/FileCompressor.iss"))
+    if ($source[0] -ne [char]0xFEFF) { throw 'Save FileCompressor.iss as UTF-8 with BOM.' }
+    # UTF-8 read as Windows-1251 produces repeated U+0420/U+0421 pairs
+    # in Russian words and Cyrillic characters in English ellipses.
+    if ($source -cmatch '(?m)(?:[\u0420\u0421][^\x00-\x7F]){3}|^english\..*\p{IsCyrillic}|\uFFFD') {
+        throw 'Corrupt installer translations in FileCompressor.iss. Check the Russian and English messages.'
+    }
+}
+
 # A fresh folder prevents stale tools and unrelated files entering the installer.
 $stage = Join-Path $PWD ('artifacts/staging/' + [guid]::NewGuid().ToString('N'))
 $release = Join-Path $PWD 'artifacts/installer'
